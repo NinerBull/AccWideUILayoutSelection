@@ -21,7 +21,7 @@ function AccWideUIAceAddon:LoadUISettings(doNotLoadChatOrBagSettings, doNotLoadS
 			end, 6.5)
 			
 		
-			if (self.db.global.printWhenLastSaved == true) then
+			if (self.db.global.printWhenLastSaved == true and not self.TempData.HasPartiallyLoaded) then
 				self:Printf(L["ACCWUI_LOAD_LASTUPDATED"], LIGHTBLUE_FONT_COLOR:WrapTextInColorCode(self.db.profile.lastSaved.character), LIGHTBLUE_FONT_COLOR:WrapTextInColorCode(date("%Y-%m-%d %H:%M", self.db.profile.lastSaved.unixTime)), self.db:GetCurrentProfile())
 			end
 
@@ -34,7 +34,7 @@ function AccWideUIAceAddon:LoadUISettings(doNotLoadChatOrBagSettings, doNotLoadS
 			end
 			
 			
-			if (self:SupportsGameFunction("editModeLayout")  and not self.TempData.HasPartiallyLoaded) then
+			if (self:SupportsGameFunction("editModeLayout") and not self.TempData.HasPartiallyLoaded) then
 				self:LoadEditModeSettings()
 			end
 			
