@@ -31,6 +31,7 @@ The addon can synchronise the following, and you can disable any that you'd rath
 	* External Defensives Visibility Setting
 	* Gamepad Settings
 	* Minimap Settings
+	* Minimap Tracking Settings
 	* Spell Overlay Settings
 	* Viewed Tutorial Tooltips
 	* Visible Action Bars
@@ -63,7 +64,7 @@ The addon can synchronise the following, and you can disable any that you'd rath
 * Custom CVar Support - Enter your own additional list of CVars to synchronise across characters, enable in Advanced Settings
 
 ## Compatibility
-* **Midnight** - 12.1.5
+* **Midnight** - 12.1.7
 * **MoP Classic** - 5.5.4
 * **TBC Classic** - 2.5.6
 * **Forever** - 1.60.1
@@ -98,6 +99,6 @@ You can access the config by any of the following methods:
 * **French** by [Machou](https://github.com/Machou)
 
 ## ⚠️ Known Issues
-- The following functions are not automatically synced in Midnight due to them triggering secret-related errors, and must be synced manually:
+- The following functions are not automatically synced in Midnight/Forever due to them triggering secret-related errors, and must be synced manually:
   - Damage Meter Settings, other than toggling visibility.
   - Syncing Showing/Hiding Chat Channels per Chat Window.

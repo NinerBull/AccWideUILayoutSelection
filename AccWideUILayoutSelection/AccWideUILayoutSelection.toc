@@ -1,4 +1,4 @@
-## Interface: 120107, 120105, 50504, 38002, 20506, 16001, 11509
+## Interface: 120107, 50504, 38002, 20506, 16001, 11509
 ## Title: Account Wide Interface Settings
 ## Version: @project-version@
 ## Notes: Synchronises various Character-Specific Interface Settings Account Wide. /awi
@@ -29,20 +29,23 @@
 ## Category-zhCN: 用户界面
 ## Category-zhTW: 使用者介面
 
+# Embedded Libraries
 embeds.xml
 
+# Localisation
 locale/locale.enUS.lua
-# locale/locale.koKR.lua
-locale/locale.frFR.lua
-# locale/locale.deDE.lua
-locale/locale.zhCN.lua
-# locale/locale.esES.lua
-# locale/locale.zhTW.lua
-# locale/locale.esMX.lua
-locale/locale.ruRU.lua
-# locale/locale.ptBR.lua
-# locale/locale.itIT.lua
+# locale/locale.koKR.lua [AllowLoadTextLocale koKR]
+locale/locale.frFR.lua [AllowLoadTextLocale frFR]
+# locale/locale.deDE.lua [AllowLoadTextLocale deDE]
+locale/locale.zhCN.lua [AllowLoadTextLocale zhCN]
+# locale/locale.esES.lua [AllowLoadTextLocale esES]
+# locale/locale.zhTW.lua [AllowLoadTextLocale zhTW]
+# locale/locale.esMX.lua [AllowLoadTextLocale esMX]
+locale/locale.ruRU.lua [AllowLoadTextLocale ruRU]
+# locale/locale.ptBR.lua [AllowLoadTextLocale ptBR]
+# locale/locale.itIT.lua [AllowLoadTextLocale itIT]
 
+# Main Files
 Core.lua
 HelperFunctions.lua
 CVarLists.lua
