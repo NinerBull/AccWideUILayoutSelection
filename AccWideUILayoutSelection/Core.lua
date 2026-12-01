@@ -52,24 +52,34 @@ function AccWideUIAceAddon:OnEnable()
 	self:RegisterChatCommand("awi", "SlashCommand")
 
 	self:DoProfileInit("OnEnable")
-
-	self:RegisterEvent("CHANNEL_UI_UPDATE")
-	self:RegisterEvent("DISABLE_DECLINE_GUILD_INVITE")
-	self:RegisterEvent("ENABLE_DECLINE_GUILD_INVITE")
-	self:RegisterEvent("LOADING_SCREEN_DISABLED")
-	self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-	self:RegisterEvent("CINEMATIC_START")
-	self:RegisterEvent("CINEMATIC_STOP")
-	self:RegisterEvent("PLAYER_REGEN_ENABLED")
-	self:RegisterEvent("PLAYER_REGEN_DISABLED")
-	self:RegisterEvent("CHAT_MSG_CHANNEL_NOTICE_USER")
-
-	if (AccWideUIAceAddon:IsModern()) then
-		self:RegisterEvent("ACTIVE_TALENT_GROUP_CHANGED")
-		self:RegisterEvent("BAG_SLOT_FLAGS_UPDATED")
-		self:RegisterEvent("BANK_BAG_SLOT_FLAGS_UPDATED")
-		self:RegisterEvent("LET_RECENT_ALLIES_SEE_LOCATION_SETTING_UPDATED")
+	
+	local eventRegisterArray = {
+		"CHANNEL_UI_UPDATE",
+		"DISABLE_DECLINE_GUILD_INVITE",
+		"ENABLE_DECLINE_GUILD_INVITE",
+		"LOADING_SCREEN_DISABLED",
+		"ZONE_CHANGED_NEW_AREA",
+		"CINEMATIC_START",
+		"CINEMATIC_STOP",
+		"PLAYER_REGEN_ENABLED",
+		"PLAYER_REGEN_DISABLED",
+		"CHAT_MSG_CHANNEL_NOTICE_USER",
+		"ACTIVE_TALENT_GROUP_CHANGED",
+		"BAG_SLOT_FLAGS_UPDATED",
+		"BANK_BAG_SLOT_FLAGS_UPDATED",
+		"LET_RECENT_ALLIES_SEE_LOCATION_SETTING_UPDATED",
+		"MINIMAP_UPDATE_TRACKING"
+	}
+	
+	for _, thisEvent in pairs(eventRegisterArray) do
+	
+		if (C_EventUtils.IsEventValid(thisEvent)) then
+			self:RegisterEvent(thisEvent)
+		end
+	
 	end
+
+	
 
 
 	-- Only force-load Blizzard_BattlefieldMap when zone map sync is on; otherwise hook it whenever
@@ -867,4 +877,8 @@ function AccWideUIAceAddon:CHAT_MSG_CHANNEL_NOTICE_USER(event, arg1, arg2)
 			self.TempData.ThrottleJoinLeaveChannels = nil
 		end, 5)
 	end
+end
+
+function AccWideUIAceAddon:MINIMAP_UPDATE_TRACKING(event, arg1, arg2)
+	print("MINI")
 end
