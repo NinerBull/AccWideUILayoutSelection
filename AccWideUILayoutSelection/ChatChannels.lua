@@ -22,6 +22,7 @@ elseif (AccWideUIAceAddon:IsForever()) then --Forever
 	AccWideUIAceAddon.chatChannelNames.lookingForGroup = C_ChatInfo.GetChannelShortcutForChannelID(26)
 	AccWideUIAceAddon.chatChannelNames.newcomerChat = C_ChatInfo.GetChannelShortcutForChannelID(32)
 	AccWideUIAceAddon.chatChannelNames.tradeLocal = C_ChatInfo.GetChannelShortcutForChannelID(46)
+	AccWideUIAceAddon.chatChannelNames.ooc = C_ChatInfo.GetChannelShortcutForChannelID(47)
 
 elseif (AccWideUIAceAddon:IsClassicProgression()) then --MoP
 

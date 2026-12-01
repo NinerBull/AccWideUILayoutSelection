@@ -934,6 +934,21 @@ function AccWideUIAceAddon:GenerateOptions()
 						sorting = {"join", "block", "default"},
 						hidden = (not self.chatChannelNames.hardcoreDeaths)
 					},
+					ooc = {
+						type = "select",
+						name = string.format(L["ACCWUI_BLOCKBLIZZ_CHANNEL"], self.chatChannelNames.ooc or "OOC"),
+						width = 1,
+						order = 100,
+						desc = string.format(L["ACCWUI_BLOCKBLIZZ_CHECKBOX_DESC"], self.chatChannelNames.ooc or "OOC"),
+						style = "radio",
+						values = {
+							join = L["ACCWUI_BLOCKBLIZZ_CHECKBOX_ALLOW"],
+							block = L["ACCWUI_BLOCKBLIZZ_CHECKBOX_BLOCK"],
+							default = L["ACCWUI_BLOCKBLIZZ_CHECKBOX_DEFAULT"]
+						},
+						sorting = {"join", "block", "default"},
+						hidden = (not self.chatChannelNames.ooc)
+					},
 				}
 			},
 			retailTaintables = {

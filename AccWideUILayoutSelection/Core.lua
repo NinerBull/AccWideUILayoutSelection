@@ -498,6 +498,23 @@ function AccWideUIAceAddon:BlizzChannelManager()
 					end
 				end
 			end
+			
+			
+			if (self.chatChannelNames.ooc and self.db.profile.blizzChannels.ooc == "join") then
+				if (((GetChannelName(self.chatChannelNames.ooc))) == 0) then
+					JoinChannelByName(self.chatChannelNames.ooc)
+					if (thisChatFrameVar) then
+						if (ChatFrame_AddChannel) then
+							ChatFrame_AddChannel(thisChatFrameVar, self.chatChannelNames.ooc)
+						else
+							ChatFrameMixin.AddChannel(thisChatFrameVar, self.chatChannelNames.ooc) -- 12.0.0
+						end
+					end
+					if (self.db.global.printBlizzChatChanges == true) then
+						self:Printf(L["ACCWUI_JOINING_CHANNEL"], self.chatChannelNames.ooc, self.TempData.TextSlash)
+					end
+				end
+			end
 
 
 
@@ -590,7 +607,14 @@ function AccWideUIAceAddon:BlizzChannelManager()
 				end
 			end
 
-
+			if (self.chatChannelNames.ooc and self.db.profile.blizzChannels.ooc == "block") then
+				if (GetChannelName((GetChannelName(self.chatChannelNames.ooc))) > 0) then
+					LeaveChannelByName(self.chatChannelNames.ooc)
+					if (self.db.global.printBlizzChatChanges == true) then
+						self:Printf(L["ACCWUI_LEAVING_CHANNEL"], self.chatChannelNames.ooc, self.TempData.TextSlash)
+					end
+				end
+			end
 
 
 		end
