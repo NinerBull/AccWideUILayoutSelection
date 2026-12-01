@@ -880,5 +880,7 @@ function AccWideUIAceAddon:CHAT_MSG_CHANNEL_NOTICE_USER(event, arg1, arg2)
 end
 
 function AccWideUIAceAddon:MINIMAP_UPDATE_TRACKING(event, arg1, arg2)
-	print("MINI")
+	self:ScheduleTimer(function() 
+		self:SaveMinimapTrackingSettings()
+	end, 2)
 end
