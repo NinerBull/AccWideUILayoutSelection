@@ -1,3 +1,1 @@
 - Minimap Tracking settings can now be synced, and is a seperate toggle from other Minimap options.
-- (Forever) Added OOC Chat Channel to auto join/leave channel list.
-- Update TOC for 12.1.7

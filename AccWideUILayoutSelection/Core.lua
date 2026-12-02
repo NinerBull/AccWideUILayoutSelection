@@ -880,7 +880,11 @@ function AccWideUIAceAddon:CHAT_MSG_CHANNEL_NOTICE_USER(event, arg1, arg2)
 end
 
 function AccWideUIAceAddon:MINIMAP_UPDATE_TRACKING(event, arg1, arg2)
-	self:ScheduleTimer(function() 
-		self:SaveMinimapTrackingSettings()
-	end, 2)
+	if (self.db.global.hasDoneFirstTimeSetup == true and self.db.global.disableAutoSaveLoad == false and self.db.global.disableAutoSave == false and self:SupportsGameFunction("minimapTracking")) then
+		if (not IsEncounterInProgress() and not self.TempData.IsCurrentlyLoadingSettings) then
+			self:ScheduleTimer(function() 
+				self:SaveMinimapTrackingSettings()
+			end, 2)
+		end
+	end
 end
