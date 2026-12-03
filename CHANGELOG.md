@@ -1,1 +1,1 @@
-- Minimap Tracking settings can now be synced, and is a seperate toggle from other Minimap options.
+- Minimap Tracking settings such as tracking Innkeepers, Target and nodes can now be synced, and is a seperate toggle from other Minimap options.
