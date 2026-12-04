@@ -10,6 +10,7 @@ local ACD = LibStub("AceConfigDialog-3.0")
 --Temporary Data
 AccWideUIAceAddon.TempData = {
 	TextSlash = "/awi",
+	HasLoadedSettingsAtLeastOnce = false,
 	IsCurrentlyLoadingSettings = false,
 	HasPartiallyLoaded = false,
 	LoadSettingsAfterCombat = false,
@@ -738,9 +739,11 @@ function AccWideUIAceAddon:QueueBlizzChannelManager(delay)
 	end)
 end
 
+
 function AccWideUIAceAddon:CHANNEL_UI_UPDATE(event, arg1, arg2)
 	self:QueueBlizzChannelManager(1)
 end
+
 
 function AccWideUIAceAddon:ZONE_CHANGED_NEW_AREA(event, arg1, arg2)
 	self:QueueBlizzChannelManager(5)
@@ -759,7 +762,6 @@ function AccWideUIAceAddon:CINEMATIC_START(event, arg1, arg2)
 end
 
 function AccWideUIAceAddon:CINEMATIC_STOP(event, arg1, arg2)
-
 	if (not self.TempData.HasShownFTPPopup) then
 
 		C_Timer.After(5, function()
@@ -779,7 +781,6 @@ function AccWideUIAceAddon:CINEMATIC_STOP(event, arg1, arg2)
 		self.TempData.HasShownFTPPopup = true
 
 	end
-
 end
 
 
@@ -790,13 +791,11 @@ function AccWideUIAceAddon:DISABLE_DECLINE_GUILD_INVITE(event, arg1, arg2)
 end
 
 
-
 function AccWideUIAceAddon:ENABLE_DECLINE_GUILD_INVITE(event, arg1, arg2)
 	if (self.db.global.hasDoneFirstTimeSetup == true) then
 		self.db.profile.syncData.blockGuildInvites.special.blockGuildInvites = true
 	end
 end
-
 
 
 function AccWideUIAceAddon:ACTIVE_TALENT_GROUP_CHANGED(event, arg1, arg2)
@@ -806,7 +805,6 @@ function AccWideUIAceAddon:ACTIVE_TALENT_GROUP_CHANGED(event, arg1, arg2)
 		end, 0.5)
 	end
 end
-
 
 
 function AccWideUIAceAddon:BAG_SLOT_FLAGS_UPDATED(event, arg1, arg2)
@@ -820,7 +818,6 @@ function AccWideUIAceAddon:BAG_SLOT_FLAGS_UPDATED(event, arg1, arg2)
 end
 
 
-
 function AccWideUIAceAddon:BANK_BAG_SLOT_FLAGS_UPDATED(event, arg1, arg2)
 	if (self.db.global.hasDoneFirstTimeSetup == true and self.db.global.disableAutoSaveLoad == false and self.db.global.disableAutoSave == false and self:SupportsGameFunction("bagOrganisation")) then
 		if (self.db.global.allowExperimentalSyncs == true) then
@@ -830,6 +827,7 @@ function AccWideUIAceAddon:BANK_BAG_SLOT_FLAGS_UPDATED(event, arg1, arg2)
 		end
 	end
 end
+
 
 function AccWideUIAceAddon:LET_RECENT_ALLIES_SEE_LOCATION_SETTING_UPDATED(event, arg1, arg2)
 	if (self.db.global.hasDoneFirstTimeSetup == true and self.db.global.disableAutoSaveLoad == false and self.db.global.disableAutoSave == false and self:SupportsGameFunction("locationVisibility")) then
@@ -854,6 +852,7 @@ function AccWideUIAceAddon:PLAYER_REGEN_ENABLED(event, arg1, arg2)
 	end
 end
 
+
 function AccWideUIAceAddon:PLAYER_REGEN_DISABLED(event, arg1, arg2)
 	if (self.TempData.IsCurrentlyLoadingSettings == true) then
 		self.TempData.IsCurrentlyLoadingSettings = false
@@ -865,6 +864,7 @@ function AccWideUIAceAddon:PLAYER_REGEN_DISABLED(event, arg1, arg2)
 		end
 	end
 end
+
 
 function AccWideUIAceAddon:CHAT_MSG_CHANNEL_NOTICE_USER(event, arg1, arg2)
 	if issecretvalue and issecretvalue(arg1) then
@@ -879,9 +879,10 @@ function AccWideUIAceAddon:CHAT_MSG_CHANNEL_NOTICE_USER(event, arg1, arg2)
 	end
 end
 
+
 function AccWideUIAceAddon:MINIMAP_UPDATE_TRACKING(event, arg1, arg2)
 	if (self.db.global.hasDoneFirstTimeSetup == true and self.db.global.disableAutoSaveLoad == false and self.db.global.disableAutoSave == false and self:SupportsGameFunction("minimapTracking")) then
-		if (not IsEncounterInProgress() and not self.TempData.IsCurrentlyLoadingSettings) then
+		if (not IsEncounterInProgress() and not self.TempData.IsCurrentlyLoadingSettings and self.TempData.HasLoadedSettingsAtLeastOnce == true) then
 			self:ScheduleTimer(function() 
 				self:SaveMinimapTrackingSettings()
 			end, 2)

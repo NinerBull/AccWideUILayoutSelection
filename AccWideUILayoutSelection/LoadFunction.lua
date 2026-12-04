@@ -1620,6 +1620,7 @@ function AccWideUIAceAddon:LoadUISettings(doNotLoadChatOrBagSettings, doNotLoadS
 			self:ScheduleTimer(function()
 				self.TempData.IsCurrentlyLoadingSettings = false
 				self.TempData.HasPartiallyLoaded = false
+				self.TempData.HasLoadedSettingsAtLeastOnce = true
 				if (self.db.global.printDebugTextToChat == true) then
 					self:Print("[Debug] Settings can now be saved.")
 				end
@@ -1734,6 +1735,7 @@ function AccWideUIAceAddon:ForceLoadSettings()
 		self.TempData.LoadSettingsAfterCombat = true
 	end
 end
+
 
 
 function AccWideUIAceAddon:LoadMinimapTrackingSettings()

@@ -930,10 +930,11 @@ function AccWideUIAceAddon:ForceSaveSettings()
 end
 
 
+
 function AccWideUIAceAddon:SaveMinimapTrackingSettings()
 
 	-- Save Minimap Tracking Settings
-	if (self:SupportsGameFunction("minimapTracking") and self.db.profile.syncToggles.minimapTracking == true) then
+	if (self:SupportsGameFunction("minimapTracking") and self.db.profile.syncToggles.minimapTracking == true and self.TempData.HasLoadedSettingsAtLeastOnce == true) then
 	
 		if (self.db.global.printDebugTextToChat == true) then
 			self:Print("[Minimap Tracking] Saving Settings.")
