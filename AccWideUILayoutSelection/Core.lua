@@ -74,7 +74,7 @@ function AccWideUIAceAddon:OnEnable()
 	
 	for _, thisEvent in pairs(eventRegisterArray) do
 	
-		if (C_EventUtils.IsEventValid(thisEvent)) then
+		if (C_EventUtils.IsEventValid(thisEvent) and self[thisEvent]) then
 			self:RegisterEvent(thisEvent)
 		end
 	
