@@ -946,7 +946,9 @@ function AccWideUIAceAddon:SaveMinimapTrackingSettings()
 	
 		for i = 1, C_Minimap.GetNumTrackingTypes() do
 			local thisTrackingType = C_Minimap.GetTrackingInfo(i)
-			self.db.profile.syncData.minimapTracking.special[tostring(thisTrackingType.name)] = tostring(thisTrackingType.active) or "false"
+			if (thisTrackingType) then
+				self.db.profile.syncData.minimapTracking.special[tostring(thisTrackingType.name)] = tostring(thisTrackingType.active) or "false"
+			end
 		end
 	
 	end
