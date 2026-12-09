@@ -170,7 +170,10 @@ AccWideUIAceAddon.CVars = {
 		"SoftTargetForce",
 		"SoftTargetFriend",
 		"SoftTargetFriendArc",
-		"SoftTargetFriendRange"
+		"SoftTargetFriendRange",
+		"SoftTargetReticleColor",
+		"SoftTargetReticleOffset",
+		"SoftTargetReticle"
 	},
 
 	TutorialTooltip = {
@@ -355,7 +358,8 @@ AccWideUIAceAddon.CVars = {
 		"showQuestDifficultyColor",
 		"showQuestLevel",
 		"wardrobeShowAllFactions",
-		"wardrobeShowAllRaces"
+		"wardrobeShowAllRaces",
+		"simpleKeybinds"
 	},
 	
 	System_Graphics = {
