@@ -23,22 +23,11 @@ function AccWideUIAceAddon:SetCVarIfChanged(cvarName, value)
 end
 
 function AccWideUIAceAddon:GetPlayerName()
-	if ((NameUtil and NameUtil.GetUnmodifiedUnitFullName) and (RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled())) then
-		return(NameUtil.GetUnmodifiedUnitFullName("player"))
-	elseif (UnitFullName and UnitFullName("player")) then
-		local thisCharName, thisRealm = UnitFullName("player")
-		if (not thisRealm) then
-			thisRealm = (GetNormalizedRealmName and GetNormalizedRealmName())
-		end
-		if (thisCharName and thisRealm) then
-			return(string.join("-", thisCharName, thisRealm))
-		elseif (thisCharName) then
-			return(thisCharName)
-		else
-			return CHARACTER
-		end
+	if ((RegionalUniqueNamesEnabled and RegionalUniqueNamesEnabled()) and (NameUtil and NameUtil.FormatUnitNameForDisplay)) then
+		return(NameUtil.FormatUnitNameForDisplay("player", true))
 	else
-		return CHARACTER
+		local thisCharName, thisRealm = UnitFullName("player")
+		return (string.join(((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALM_SEPARATOR) or "-"), thisCharName, thisRealm) or CHARACTER)
 	end
 end
 
