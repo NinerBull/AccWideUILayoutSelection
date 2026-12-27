@@ -1,3 +1,2 @@
-- Minimap Tracking settings such as tracking Innkeepers, Target and nodes can now be synced, and is a seperate toggle from other Minimap options.
-  - Fixed ensuring these settings do not auto-save unless the addon has fully loaded settings at least once.
-- Updated Simplified Chinese localisation, thanks [nanjuekaien1](https://github.com/NinerBull/AccWideUILayoutSelection/pull/58)!
+- Fixed errors that could occur if getting the Minimap Tracking settings returned a nil value, [Thanks zerocool4949](https://github.com/NinerBull/AccWideUILayoutSelection/pull/61)!
+- Added a few additional CVars to sync.
