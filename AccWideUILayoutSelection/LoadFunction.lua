@@ -1756,7 +1756,7 @@ function AccWideUIAceAddon:LoadMinimapTrackingSettings()
 		
 			local thisTrackingType = C_Minimap.GetTrackingInfo(i)
 			
-			if (self.db.profile.syncData.minimapTracking.special[tostring(thisTrackingType.name)]) then
+			if (thisTrackingType and self.db.profile.syncData.minimapTracking.special[tostring(thisTrackingType.name)]) then
 									
 				MinimapUtil.SetTrackingFilterByFilterIndex(i, self.db.profile.syncData.minimapTracking.special[thisTrackingType.name] == "true" and true or false);
 			
