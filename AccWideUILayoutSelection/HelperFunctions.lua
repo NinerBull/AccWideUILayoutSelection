@@ -101,6 +101,8 @@ function AccWideUIAceAddon:SupportsGameFunction(functionName)
 	
 	if (functionName == "editModeLayout") then -- Edit Mode (C_EditMode)
 		return (C_AddOns.DoesAddOnExist("Blizzard_EditMode"))
+	elseif (functionName == "multiSpec") then -- Multiple Specs
+		return (GetNumSpecializations and GetNumSpecializations() > 1)
 	elseif (functionName == "arenaFrames") then -- Arena Frames
 		return (not self:IsClassicEra() and not self:IsForever())
 	elseif (functionName == "spellOverlay") then -- Spell Overlay (C_SpellActivationOverlay)
