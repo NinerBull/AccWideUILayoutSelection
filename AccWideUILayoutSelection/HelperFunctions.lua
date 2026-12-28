@@ -27,6 +27,9 @@ function AccWideUIAceAddon:GetPlayerName()
 		return(NameUtil.FormatUnitNameForDisplay("player", true))
 	else
 		local thisCharName, thisRealm = UnitFullName("player")
+		if (not thisRealm) then 
+			thisRealm = GetNormalizedRealmName()
+		end
 		return (string.join(((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALM_SEPARATOR) or "-"), thisCharName, thisRealm) or CHARACTER)
 	end
 end
@@ -119,7 +122,7 @@ function AccWideUIAceAddon:SupportsGameFunction(functionName)
 	elseif (functionName == "gamepad") then -- Gamepad
 		return (InputUtil and InputUtil.IsGamepadUISupported and InputUtil.IsGamepadUISupported())
 	elseif (functionName == "minimapTracking") then -- Minimap Tracking
-		return (C_Minimap and C_Minimap.GetTrackingInfo)
+		return ((C_Minimap and C_Minimap.GetTrackingInfo) and MinimapUtil)
 	elseif (functionName == "actionBars") then
 		return (not self:IsUsingGamepadUI()) -- Modifying action bars breaks if Gamepad UI is enabled
 	else
