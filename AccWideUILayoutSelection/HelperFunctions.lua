@@ -30,7 +30,11 @@ function AccWideUIAceAddon:GetPlayerName()
 		if not thisRealm then
 			thisRealm = GetNormalizedRealmName()
 		end
-		return (string.join(((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALM_SEPARATOR) or "-"), (thisCharName or CHARACTER), (thisRealm or VAS_REALM_LABEL)))
+		if (thisCharName and thisRealm) then
+			return (string.join(((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALM_SEPARATOR) or "-"), (thisCharName or CHARACTER), (thisRealm or VAS_REALM_LABEL)))
+		else
+			return thisCharName
+		end
 	end
 end
 
