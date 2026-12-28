@@ -27,10 +27,7 @@ function AccWideUIAceAddon:GetPlayerName()
 		return(NameUtil.FormatUnitNameForDisplay("player", true))
 	else
 		local thisCharName, thisRealm = UnitFullName("player")
-		if (not thisRealm) then 
-			thisRealm = GetNormalizedRealmName()
-		end
-		return (string.join(((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALM_SEPARATOR) or "-"), thisCharName, thisRealm) or CHARACTER)
+		return (string.join(((Constants and Constants.CharacterNameSeparatorConsts and Constants.CharacterNameSeparatorConsts.CHARACTERNAME_REALM_SEPARATOR) or "-"), (thisCharName or CHARACTER), (thisRealm or VAS_REALM_LABEL)))
 	end
 end
 

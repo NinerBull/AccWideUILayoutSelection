@@ -28,7 +28,6 @@ function AccWideUIAceAddon:OnEnable()
 
 	local thisScreenWidth, thisScreenHeight = GetPhysicalScreenSize()
 	self.TempData.ScreenRes = thisScreenWidth .. "x" .. thisScreenHeight
-	self.TempData.ThisCharacter = self:GetPlayerName() or UNKNOWN
 
 	self:GenerateOptions()
 	local profiles = LibStub("AceDBOptions-3.0"):GetOptionsTable(self.db)
