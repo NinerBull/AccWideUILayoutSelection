@@ -1,2 +1,3 @@
 - Fixed errors that could occur if getting the Minimap Tracking settings returned a nil value, [Thanks zerocool4949](https://github.com/NinerBull/AccWideUILayoutSelection/pull/61)!
+- Minor fixes for some Classic clients.
 - Added a few additional CVars to sync.
