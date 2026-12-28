@@ -692,7 +692,8 @@ function AccWideUIAceAddon:GenerateOptions()
 					headerDiv2 = {
 						type = "header",
 						name = "",
-						order = 5
+						order = 5,
+						hidden = (not self:SupportsGameFunction("editModeLayout") or not self:SupportsGameFunction("multiSpec")),
 					},
 					editModeSettings = {
 						type = "group",
@@ -701,7 +702,7 @@ function AccWideUIAceAddon:GenerateOptions()
 						inline = true,
 						get = "GetSyncToggle",
 						set = "SetSyncToggle",
-						hidden = (not self:SupportsGameFunction("editModeLayout")),
+						hidden = (not self:SupportsGameFunction("editModeLayout") or not self:SupportsGameFunction("multiSpec")),
 						args = {
 							editModeLayout = {
 								type = "toggle",
@@ -716,12 +717,13 @@ function AccWideUIAceAddon:GenerateOptions()
 								order = 2,
 								width = "full",
 								desc = L["ACCWUI_OPT_CHK_EDITMODE_DESC"],
+								hidden = (not self:SupportsGameFunction("multiSpec"))
 							},
 							header1 = {
 								type = "header",
 								name = string.format(L["ACCWUI_CHARSPECIFIC_TITLE"], self:GetPlayerName()),
 								order = 3,
-								hidden = ((GetNumSpecializations(false, false) == 0) and true or false)
+								hidden = (not self:SupportsGameFunction("multiSpec"))
 							},
 							desc1 = {
 								type = "description",
@@ -729,7 +731,7 @@ function AccWideUIAceAddon:GenerateOptions()
 								order = 4,
 								width = "full",
 								name = L["ACCWUI_CHARSPECIFIC_DESC"],
-								hidden = ((GetNumSpecializations(false, false) == 0) and true or false)
+								hidden = (not self:SupportsGameFunction("multiSpec"))
 							},
 						}
 					},
@@ -1344,7 +1346,7 @@ function AccWideUIAceAddon:GenerateOptions()
 
 
 	-- Edit Mode Specs
-	if (self:SupportsGameFunction("editModeLayout")) then
+	if (self:SupportsGameFunction("editModeLayout") and self:SupportsGameFunction("multiSpec")) then
 
 		local NumOfSpecs = GetNumSpecializations(false, false)
 
